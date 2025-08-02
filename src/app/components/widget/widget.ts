@@ -29,5 +29,5 @@ import { Component, input } from '@angular/core';
   `,
 })
 export class Widget {
-  widget = input.required<'Country' | 'Subregion'>()
+  widget = input.required<string>()
 }

@@ -7,8 +7,9 @@ import { Widget } from "./components/widget/widget";
   imports: [Toolbar, Widget],
   template: `
     <app-toolbar></app-toolbar>
-    <main>
-      <app-widget></app-widget>
+    <main class="content">
+      <app-widget widget="country"></app-widget>
+      <app-widget widget="subregion"></app-widget>
     </main>
   `,
   styleUrl: './app.scss'

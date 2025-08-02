@@ -15,6 +15,11 @@ export interface Country {
   flags?: { png: string; svg: string };
 }
 
+export interface SubRegion {
+  subregionName: string;
+  countries: string[];
+}
+
 @Injectable({
   providedIn: 'root'
 })
@@ -38,5 +43,14 @@ export class Country {
     }
 
     return country;
+  }
+
+  getSubRegion(name: string): Observable<SubRegion> {
+    return this.http.get<Country[]>(`https://restcountries.com/v3.1/region/${name}`).pipe(
+      map(countries => ({
+        subregionName: countries[0].subregion ?? 'Unknown',
+        countries: countries.map(country => country.name.common)
+      }))
+    );
   }
 }

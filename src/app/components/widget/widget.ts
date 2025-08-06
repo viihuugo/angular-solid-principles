@@ -30,4 +30,8 @@ import { Component, input } from '@angular/core';
 })
 export class Widget {
   widget = input.required<string>()
+
+  doSomething() {
+    console.log('Something...');    
+  }
 }

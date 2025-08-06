@@ -1,4 +1,5 @@
-import { Component, input } from '@angular/core';
+import { Component } from '@angular/core';
+import { WidgetBase } from './widget-base';
 
 @Component({
   selector: 'app-widget',
@@ -28,10 +29,11 @@ import { Component, input } from '@angular/core';
     }
   `,
 })
-export class Widget {
-  widget = input.required<string>()
+export class Widget extends WidgetBase {
 
-  doSomething() {
-    console.log('Something...');    
+  override doSomething(): void {
+    super.doSomething()
+
+    console.log('...');    
   }
 }
